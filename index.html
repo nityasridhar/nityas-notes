@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nitya's Notes</title>
+  <meta name="description" content="Personal notes by Nitya Sridhar on books, films, technology, science, and ideas.">
   <link rel="alternate" type="application/rss+xml" title="Nitya's Notes" href="https://nityasnotes.com/feed.xml">
   <style>
     @font-face { font-family: 'Spectral'; src: url('fonts/Spectral-ExtraLight.ttf'); font-weight: 200; }
@@ -215,19 +216,12 @@
       text-shadow: 0 0 20px rgba(250,250,250,1);
     }
 
-    .fade-out {
-      animation: fadeOut 0.6s ease forwards;
-    }
-
-    @keyframes fadeOut {
-      to { opacity: 0; }
-    }
   </style>
 </head>
 <body>
 
   <div id="tile-bg"></div>
-  <div id="wall-text" aria-hidden="true"></div>
+  <div id="wall-text" aria-hidden="true" data-nosnippet></div>
 
   <div id="title-overlay">
     <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:500px; height:120px; background:radial-gradient(ellipse, rgba(240,237,230,1) 30%, rgba(240,237,230,0) 70%); z-index:-1;"></div>
@@ -640,18 +634,6 @@
     updateTransform();
     animate();
 
-    // Click to enter
-    document.getElementById('enter-link').addEventListener('click', (e) => {
-      e.preventDefault();
-      document.body.classList.add('fade-out');
-      setTimeout(() => window.location.href = '/home', 600);
-    });
-
-    // When returning via the browser Back button (incl. bfcache restore),
-    // clear the fade-out so the globe shows again instead of a blank screen
-    window.addEventListener('pageshow', () => {
-      document.body.classList.remove('fade-out');
-    });
   </script>
 
   <noscript>
