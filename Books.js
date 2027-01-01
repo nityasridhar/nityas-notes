@@ -1,6 +1,6 @@
 const items = [
     /* 28>*/
-    { id: 224, title: "The Goldfinch", author: "Donna Tartt", category: ["Books","Bookshelf"], cover: "/images/the-goldfinch.jpg", spineColor: "#f4e9d5", readMonth: "2026-12", notes: "Read in December 2026." },
+    { id: 224, title: "The Goldfinch", author: "Donna Tartt", category: ["Books","Bookshelf"], cover: "/images/the-goldfinch.jpg", spineColor: "#f4e9d5", notes: "" },
     { id: 223, title: "Fear and Trembling", author: "Søren Kierkegaard", category: ["Books","Bookshelf"], cover: "/images/fear-and-trembling.jpg", spineColor: "#f8f4d7", notes: "" },
     { id: 220, type: "blog", title: "Be impatient", author: "Ben Kuhn", category: ["Blogs","Bookshelf"], url: "https://www.benkuhn.net/impatient/", notes: "" },
     { id: 219, type: "blog", title: "The Sane Asylum", author: "Brie Wolfson", category: ["Blogs","Bookshelf"], url: "https://colossus.com/article/sane-asylum-turbopuffer/", notes: "" },
