@@ -73,6 +73,66 @@
       z-index: 1;
     }
 
+    /* The square Didion scan has unequal white margins on each side. */
+    .book-cover img[src$="/the-year-of-magical-thinking.jpg"] {
+      box-sizing: border-box;
+      padding-block: calc(var(--shelf-item-height) * 0.0375);
+      object-position: 57.5% center;
+      background: #fff4d4;
+    }
+
+    .shelf-blog {
+      box-sizing: border-box;
+      width: var(--shelf-item-width);
+      min-height: var(--shelf-item-height);
+      align-self: start;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 6px;
+      background: white;
+      border-radius: 2px;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.15);
+      overflow-wrap: anywhere;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    .shelf-blog p { margin: 0; line-height: 1.2; }
+    .shelf-blog-title { font-size: 8px; font-weight: 600; color: #1a1a1a; }
+    .shelf-blog-title::before {
+      content: "";
+      display: block;
+      width: 20px;
+      height: 2px;
+      margin-bottom: 5px;
+      background: #e85d04;
+    }
+    .shelf-blog-author { font-size: 6px; color: #666; }
+
+    @media (min-width: 640px) {
+      .shelf-blog { padding: 8px; }
+    }
+
+    @media (max-width: 639px) {
+      :root {
+        --shelf-item-width: clamp(64px, 25vw - 26px, 76px);
+        --shelf-item-height: calc(var(--shelf-item-width) * 1.5);
+      }
+      .shelf-blog-title.long-title { font-size: 7px; }
+      .shelf-blog.many-authors { padding: 5px; }
+    }
+
+    @media (max-width: 351px) {
+      .grid.shelf-grid { column-gap: 6px; }
+    }
+
+    /* Fit the inset Penguin cover to the book without its outer mat. */
+    .book-cover img[src$="/fear-and-trembling.jpg"] {
+      transform: scale(1.15);
+    }
+
     .book-fallback {
       position: absolute;
       inset: 0;
@@ -1505,7 +1565,7 @@
       
       container.innerHTML = `
         <main class="flex-1 min-w-0 p-5 sm:p-8">
-          <div class="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-7 lg:grid-cols-9 xl:grid-cols-11 gap-4">
+          <div class="grid shelf-grid grid-cols-4 sm:grid-cols-5 md:grid-cols-7 lg:grid-cols-9 xl:grid-cols-11 gap-4">
             ${allItems.map(item => {
               if (item.type === "lamp") {
                 return `
@@ -1530,12 +1590,9 @@
               }
               if (item.type === "blog") {
                 return `
-                  <div class="cursor-pointer" onclick="goToItemNotes(${item.id})" style="width:var(--shelf-item-width); height:var(--shelf-item-height); background:#fff; border-radius:2px; box-shadow: 2px 2px 8px rgba(0,0,0,0.15); padding:8px; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden;">
-                    <div>
-                      <div style="width:20px; height:2px; background:#e85d04; margin-bottom:6px;"></div>
-                      <p style="font-size:8px; font-weight:600; color:#1a1a1a; line-height:1.3; margin:0;">${item.title}</p>
-                    </div>
-                    <p style="font-size:6px; color:#666; margin:0;">${item.author}</p>
+                  <div class="shelf-blog cursor-pointer${item.author.length > 55 ? ' many-authors' : ''}" onclick="goToItemNotes(${item.id})">
+                    <p class="shelf-blog-title${item.title.length > 48 ? ' long-title' : ''}">${item.title}</p>
+                    <p class="shelf-blog-author">${item.author}</p>
                   </div>
                 `;
               }
