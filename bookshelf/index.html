@@ -128,6 +128,11 @@
       .grid.shelf-grid { column-gap: 6px; }
     }
 
+    /* Fit the inset Penguin cover to the book without its outer mat. */
+    .book-cover img[src$="/fear-and-trembling.jpg"] {
+      transform: scale(1.15);
+    }
+
     .book-fallback {
       position: absolute;
       inset: 0;
