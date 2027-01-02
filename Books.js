@@ -1,5 +1,6 @@
 const items = [
     /* 28>*/
+    { id: 228, title: "On the Road", author: "Jack Kerouac", category: ["Books","Bookshelf"], cover: "/images/on-the-road-kerouac.jpg", spineColor: "#f5f4e8", notes: "Finding I can’t get into this book \n\nI feel like I’m reading a single thought continuing for 200 pages where he didn’t stop for a breath " },
     { id: 227, title: "101 Dalmatians", displayTitle: "101 Dalmatians (1961)", author: "Clyde Geronimi, Hamilton Luske, Wolfgang Reitherman", category: ["Movies","Bookshelf"], cover: "/images/101-dalmatians-1961.jpg", spineColor: "#ffdc19", notes: "" },
     { id: 223, title: "Fear and Trembling", author: "Søren Kierkegaard", category: ["Books","Bookshelf"], cover: "/images/fear-and-trembling.jpg", spineColor: "#111a23", notes: "" },
     { id: 224, title: "The Goldfinch", author: "Donna Tartt", category: ["Books","Bookshelf"], cover: "/images/the-goldfinch.jpg", spineColor: "#f4e9d5", notes: "" },
